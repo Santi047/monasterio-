@@ -1,0 +1,327 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Iglesia Católica — Comunidad</title>
+
+  <!-- TIPOGRAFÍAS -->
+  <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:wght@400;600&family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+ <style>
+    /* =============================
+       PALETA, GLASS, TEXTURAS
+    ============================== */
+    :root {
+      --bg:#ffffff;
+      --fg:#111827;
+      --accent:#7846e6;
+      --card:rgba(255,255,255,0.55);
+      --radius:22px;
+      --shadow:0 10px 35px rgba(0,0,0,0.10);
+      --blur:16px;
+      --texture:url("https://www.transparenttextures.com/patterns/white-wall.png");
+      --hero-img:url("img/carmelo.jpg");
+    }
+
+    /* ===== MODO OSCURO ===== */
+    body[data-theme="dark"] {
+      --bg:#0d111a;
+      --fg:#e6eaf1;
+      --accent:#a98bff;
+      --card:rgba(20,22,35,0.45);
+      --shadow:0 10px 35px rgba(0,0,0,0.55);
+      --texture:url("https://www.transparenttextures.com/patterns/asfalt-light.png");
+    }
+
+    html, body {
+      margin:0; padding:0;
+      font-family:Inter, sans-serif;
+      background:var(--bg);
+      color:var(--fg);
+      line-height:1.7;
+      background-image:var(--texture);
+      background-repeat:repeat;
+      transition:background .4s ease, color .4s ease;
+      scroll-behavior:smooth;
+    }
+
+    /* =============================
+       HEADER GLASS
+    ============================== */
+    header {
+      position:fixed;
+      top:0; left:0; right:0;
+      height:80px;
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      padding:0 30px;
+      background:var(--card);
+      backdrop-filter:blur(var(--blur));
+      box-shadow:var(--shadow);
+      z-index:100;
+      transition:0.4s ease-in-out;
+    }
+
+    .brand {
+      display:flex; align-items:center; gap:16px;
+      font-family:"EB Garamond", serif;
+      font-size:19px;
+    }
+
+    .brand img {
+      height:52px; width:52px;
+      border-radius:14px;
+      object-fit:cover;
+      box-shadow:var(--shadow);
+    }
+
+    nav { display:flex; gap:16px; align-items:center; }
+    nav button {
+      background:transparent;
+      border:0;
+      font-weight:600;
+      cursor:pointer;
+      padding:10px 16px;
+      border-radius:12px;
+      transition:0.25s ease;
+      color:var(--fg);
+    }
+    nav button:hover {
+      background:rgba(0,0,0,0.08);
+      transform:translateY(-2px);
+    }
+
+    /* =============================
+       HERO + GLASS
+    ============================== */
+    .hero {
+      min-height:100vh;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      padding:150px 24px 80px;
+      background:
+        linear-gradient(rgba(15,15,25,0.55), rgba(15,15,25,0.50)),
+        var(--hero-img);
+      background-size:cover;
+      background-position:center;
+      background-attachment:fixed;
+      text-align:center;
+      color:white;
+      transition:0.4s ease;
+    }
+
+    .container { width:100%; max-width:1200px; margin:auto; }
+
+    .card {
+      background:var(--card);
+      backdrop-filter:blur(var(--blur));
+      padding:40px;
+      border-radius:var(--radius);
+      box-shadow:var(--shadow);
+      transition:0.3s ease;
+      color:var(--fg);
+    }
+    .card:hover { transform:translateY(-4px); }
+
+    .hero img {
+      width:100%; max-height:350px; object-fit:cover;
+      border-radius:var(--radius);
+      margin:24px 0;
+      box-shadow:var(--shadow);
+    }
+
+    h1, h2 {
+      font-family:"EB Garamond", serif;
+      letter-spacing:0.4px;
+      color:var(--fg);
+    }
+
+    .hero h1 { color:white; font-size:48px; margin-bottom:10px; }
+    .hero p { font-size:20px; opacity:0.95; color:white; }
+
+    /* BOTONES */
+    .cta { display:flex; gap:16px; justify-content:center; flex-wrap:wrap; margin-bottom:16px; }
+    .btn {
+      padding:14px 24px;
+      border-radius:14px;
+      border:0;
+      font-weight:700;
+      cursor:pointer;
+      font-size:16px;
+      transition:0.25s ease;
+    }
+    .btn-primary { background:var(--accent); color:white; }
+    .btn-primary:hover { opacity:0.85; transform:translateY(-2px); }
+    .btn-outline {
+      background:transparent;
+      border:2px solid white;
+      color:white;
+    }
+    .btn-outline:hover { background:white; color:var(--accent); }
+
+    /* =============================
+       SECCIONES
+    ============================== */
+    section { padding:120px 20px; }
+
+    h2 { text-align:center; font-size:42px; margin-bottom:20px; }
+
+    /* PARALLAX */
+    .parallax-bg {
+      position:absolute;
+      top:0; left:0; right:0; bottom:0;
+      background:linear-gradient(180deg, rgba(123,63,228,0.10), rgba(123,63,228,0.02));
+      z-index:-1;
+      transform:translateY(0);
+    }
+
+    /* SCROLL REVEAL */
+    [data-reveal] {
+      opacity:0;
+      transform:translateY(40px);
+      transition:0.9s ease;
+    }
+    .revealed {
+      opacity:1;
+      transform:translateY(0);
+    }
+
+    /* FOOTER */
+    footer {
+      padding:70px 18px;
+      background:#111;
+      color:#eee;
+      text-align:center;
+      margin-top:50px;
+    }
+
+    .icons {
+      margin-top:12px;
+      display:flex;
+      justify-content:center;
+      gap:14px;
+      font-size:22px;
+    }
+
+    /* RESPONSIVE */
+    @media(max-width:900px){
+      nav { display:none; }
+      .hero h1 { font-size:38px; }
+    }
+  </style>
+</head>
+
+<body data-theme="light">
+
+  <!-- HEADER -->
+  <header>
+    <div class="brand">
+      <img src="img/carmelitas.png" alt="logo" />
+      <div>
+        <strong>Monasterio Tradicional</strong><br>
+        <span style="font-size:14px; opacity:0.8">Oración, silencio y pobreza</span>
+      </div>
+    </div>
+
+    <nav>
+      <a href="index.html"><button>Inicio</button></a>
+      <a href="comunidad.html"><button>Nuestra Comunidad</button></a>
+      <a href="vocaciones.html"><button>Vocaciones</button></a>
+      <a href="monasterio.html"><button>Nuestro Monasterio</button></a>
+      <a href="blog.html"><button>Blog</button></a>
+      <a href="recursos.html"><button>Recursos</button></a>
+      <a href="donaciones.html"><button>Donaciones</button></a>
+      <a href="contacto.html"><button>Contacto</button></a>
+      <button id="themeToggle">🌙</button>
+    </nav>
+  </header>
+
+  <!-- HERO -->
+  <section id="home" class="hero">
+    <div class="container">
+      <div class="card" data-reveal>
+        <h1>Monasterio Nuestra Señora de la Soledad y San José</h1>
+        <p>Madres Carmelitas Descalzas</p>
+
+        <img src="img/25.jpg">
+
+        <div class="cta">
+          <button class="btn btn-primary" data-scroll-to="about">Pedir Oración</button>
+          <button class="btn btn-outline" id="playAudio">Escuchar Gregorianos</button>
+        </div>
+
+        <p style="margin-top:22px;">La Santísima Virgen María…</p>
+        <p style="margin-top:14px;">Santa Teresa tuvo hambre…</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- NUESTRA COMUNIDAD -->
+  <section id="about" style="position:relative;">
+    <div class="parallax-bg"></div>
+
+    <div class="container" data-reveal>
+      <h2>Nuestra Comunidad</h2>
+      <p style="text-align:center; max-width:760px; margin:auto;">
+        Somos una familia de fe…
+      </p>
+
+      <div class="card" style="margin-top:40px;">
+        <p>Por eso, dentro del estilo del Carmelo teresiano…</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div>© 2025 Comunidad Carmelita</div>
+    <div class="icons">✝️ 🌿 🕊️</div>
+  </footer>
+
+  <script>
+    /* Smooth scroll */
+    document.querySelectorAll('[data-scroll-to]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const el = document.getElementById(btn.getAttribute('data-scroll-to'));
+        if (el) el.scrollIntoView({ behavior: 'smooth' });
+      });
+    });
+
+    /* Theme toggle */
+    const themeToggle = document.getElementById('themeToggle');
+    function applyTheme(t) {
+      document.body.setAttribute('data-theme', t);
+      localStorage.setItem('theme', t);
+      themeToggle.textContent = t === 'dark' ? '☀️' : '🌙';
+    }
+
+    applyTheme(localStorage.getItem('theme') || 'light');
+
+    themeToggle.onclick = () =>
+      applyTheme(document.body.getAttribute('data-theme') === 'dark' ? 'light' : 'dark');
+
+    /* Scroll reveal */
+    const revealEls = document.querySelectorAll("[data-reveal]");
+    function reveal() {
+      revealEls.forEach(el => {
+        const rect = el.getBoundingClientRect().top;
+        if (rect < window.innerHeight * 0.85) el.classList.add("revealed");
+      });
+    }
+
+    window.addEventListener("scroll", reveal);
+    window.addEventListener("load", reveal);
+
+    /* Parallax */
+    window.addEventListener("scroll", () => {
+      document.querySelectorAll(".parallax-bg").forEach(bg => {
+        bg.style.transform = `translateY(${window.scrollY * -0.06}px)`;
+      });
+    });
+  </script>
+
+</body>
+</html>

@@ -1,0 +1,261 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Nuestro Monasterio — Comunidad Carmelita</title>
+  <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:wght@400;600&family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    /* --------------------------------------------
+       VARIABLES TEMA CLARO Y OSCURO
+    -------------------------------------------- */
+    :root{
+      --bg:#fafafa; --fg:#111827; --accent:#7846e6;
+      --card:rgba(255,255,255,0.6); --radius:20px;
+      --shadow:0 10px 30px rgba(2,6,23,0.08); --blur:14px;
+      --texture:url("https://www.transparenttextures.com/patterns/white-wall.png");
+      --hero-img:url('img/26.jpg'); --hero-overlay:linear-gradient(rgba(8,10,18,0.45),rgba(8,10,18,0.25));
+    }
+
+    body[data-theme="dark"]{
+      --bg:#071021; --fg:#e6eaf1; --accent:#a98bff;
+      --card:rgba(20,22,35,0.5); --shadow:0 10px 30px rgba(0,0,0,0.6);
+      --texture:url('https://www.transparenttextures.com/patterns/asfalt-light.png');
+      --hero-overlay:linear-gradient(rgba(0,0,0,0.65),rgba(0,0,0,0.55));
+    }
+
+    html,body{
+      margin:0;padding:0;
+      font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,"Helvetica Neue",Arial;
+      background:var(--bg); color:var(--fg);
+      background-image:var(--texture);
+      line-height:1.7; scroll-behavior:smooth;
+      transition:0.4s background,0.4s color;
+    }
+
+    header{
+      position:fixed;top:0;left:0;right:0;height:78px;
+      display:flex;align-items:center;justify-content:space-between;
+      padding:0 28px; background:var(--card);
+      backdrop-filter:blur(var(--blur));
+      box-shadow:var(--shadow); z-index:120;
+      transition:0.4s background;
+    }
+
+    .brand{
+      display:flex;align-items:center;gap:14px;
+      font-family:'EB Garamond',serif;
+    }
+    .brand img{width:52px;height:52px;border-radius:12px;object-fit:cover;}
+
+    nav{display:flex;gap:12px;align-items:center;}
+    nav a button, #themeToggle{
+      background:transparent; border:0; padding:10px 14px;
+      border-radius:10px; font-weight:600; cursor:pointer;
+      color:var(--fg); transition:0.3s;
+    }
+    nav a button:hover, #themeToggle:hover{
+      background:rgba(0,0,0,0.06); transform:translateY(-2px);
+    }
+
+    .hero{
+      min-height:60vh; display:flex; align-items:center;
+      padding:120px 18px 80px;
+      background: var(--hero-overlay), var(--hero-img);
+      background-size:cover; background-position:center;
+      color:#fff; transition:0.4s background;
+    }
+
+    .container{max-width:1200px;margin:auto;}
+    .card{
+      background:var(--card); backdrop-filter:blur(var(--blur));
+      padding:32px; border-radius:var(--radius); box-shadow:var(--shadow);
+      transition:0.3s;
+    }
+    .card:hover{transform:translateY(-4px);}
+
+    h1,h2,h3{font-family:'EB Garamond',serif;margin:0 0 12px 0;}
+    h1{font-size:44px;} h2{font-size:34px;}
+
+    section{padding:100px 20px;}
+    .grid{display:grid;grid-template-columns:1fr 360px;gap:28px;align-items:start;}
+    .info-list{display:flex;flex-direction:column;gap:12px;}
+
+    .gallery{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;}
+    .gallery img{width:100%;height:160px;object-fit:cover;border-radius:12px;}
+
+    .map{width:100%;height:260px;border-radius:12px;background:linear-gradient(135deg,rgba(0,0,0,0.06),rgba(120,70,230,0.04));display:flex;align-items:center;justify-content:center;color:var(--fg);}
+
+    .btn{padding:12px 20px;border-radius:12px;border:0;cursor:pointer;font-weight:700;}
+    .btn-primary{background:var(--accent);color:white;}
+    .btn-outline{background:transparent;border:2px solid var(--accent);color:var(--accent);}
+
+    footer{padding:60px 18px;background:#0b1220;color:#e8eef8;text-align:center;}
+
+    /* Scroll reveal */
+    [data-reveal]{opacity:0; transform:translateY(40px); transition:0.9s ease;}
+    .revealed{opacity:1; transform:translateY(0);}
+
+    @media(max-width:980px){.grid{grid-template-columns:1fr}.gallery{grid-template-columns:repeat(2,1fr)}header{padding:0 16px}.hero{padding:110px 12px}}
+    @media(max-width:560px){.gallery img{height:120px}.brand span{display:none}}
+  </style>
+</head>
+
+<body data-theme="light">
+  <header>
+    <div class="brand">
+      <img src="img/carmelitas.png" alt="logo">
+      <div>
+        <strong>Monasterio Tradicional</strong>
+        <div style="font-size:13px;opacity:0.8">Oración Silencio y Pobreza</div>
+      </div>
+    </div>
+    <nav>
+      <a href="index.html"><button>Inicio</button></a>
+      <a href="comunidad.html"><button>Nuestra Comunidad</button></a>
+      <a href="vocaciones.html"><button>Vocaciones</button></a>
+      <a href="monasterio.html"><button>Nuestro Monasterio</button></a>
+      <a href="blog.html"><button>Blog</button></a>
+      <a href="recursos.html"><button>Recursos</button></a>
+      <a href="donaciones.html"><button>Donaciones</button></a>
+      <a href="contacto.html"><button>Contacto</button></a>
+      <button id="themeToggle">🌙</button>
+    </nav>
+  </header>
+
+  <section class="hero" id="inicio">
+    <div class="container">
+      <div class="card" style="background:rgba(255,255,255,0.06);padding:36px;">
+        <h1>Nuestro Monasterio</h1>
+        <p style="font-size:18px;opacity:0.95;max-width:920px;margin:auto;">Un lugar de silencio y oración donde la historia, la arquitectura y la vida comunitaria se combinan para educar el corazón en el amor a Dios. Bienvenidos a la casa donde se cultiva la vida contemplativa.</p>
+        <div style="margin-top:18px;display:flex;gap:12px;justify-content:center;flex-wrap:wrap;">
+          <button class="btn btn-primary" onclick="document.getElementById('visita').scrollIntoView({behavior:'smooth'})">Planear visita</button>
+          <a href="#historia"><button class="btn btn-outline">Conocer la historia</button></a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="historia">
+    <div class="container">
+      <div class="grid">
+        <div>
+          <div class="card" data-reveal>
+            <h2>Historia y Fundación</h2>
+            <p style="text-align:justify;">Nuestro Monasterio fue fundado en el siglo XX con la intención de recuperar las antiguas prácticas carmelitas de silencio, oración y servicio. A lo largo de los años, las hermanas han mantenido vivo el espíritu contemplativo, acogiendo vocaciones y abriendo su puerta a peregrinos que buscan un espacio de retiro.</p>
+
+            <h3 style="margin-top:18px;">Arquitectura y Espacios</h3>
+            <p style="text-align:justify;">El conjunto arquitectónico conserva elementos tradicionales: claustro central, capilla con retablo, biblioteca y celdas sencillas. Las reformas se han realizado con respeto al patrimonio espiritual y estético del lugar.</p>
+
+            <h3 style="margin-top:18px;">Vida Comunitaria</h3>
+            <p style="text-align:justify;">La jornada de las hermanas gira en torno a la oración litúrgica (Oficio Divino), la Eucaristía y el trabajo manual. El silencio es guardado con caridad, como un servicio hacia la vida interior de cada persona.</p>
+          </div>
+
+          <div style="height:18px"></div>
+
+          <div class="card" data-reveal>
+            <h2 id="visita">Visitas y Peregrinaciones</h2>
+            <p style="text-align:justify;">Las visitas están organizadas para respetar la vida contemplativa: hay horarios específicos para la entrada de peregrinos, visitas guiadas al claustro (áreas públicas) y momentos de retiro dirigidos por una hermana coordinadora.</p>
+            <p><strong>Horario de visitas:</strong> Lunes a Sábado: 10:00 - 12:00 / 15:00 - 17:00. Domingo: por la tarde, previa coordinación.</p>
+            <p><strong>Recomendaciones:</strong> Mantener silencio en las áreas señaladas, vestir con modestia y respetar las indicaciones del personal.</p>
+            <div style="margin-top:16px;text-align:center;"><a href="contacto.html"><button class="btn btn-primary">Solicitar Visita</button></a></div>
+          </div>
+        </div>
+
+        <aside>
+          <div class="card" data-reveal>
+            <h3>Información Rápida</h3>
+            <div class="info-list">
+              <div><strong>Dirección:</strong> Calle Ficticia 123, Ciudad</div>
+              <div><strong>Teléfono:</strong> (000) 000-0000</div>
+              <div><strong>Email:</strong> info@comunidadcarmelita.org</div>
+              <div><strong>Horario de adoración:</strong> 6:30 • 12:00 • 18:00</div>
+              <div><strong>Aceptamos visitas:</strong> Sí (previa cita)</div>
+            </div>
+          </div>
+
+          <div style="height:18px"></div>
+
+          <div class="card" data-reveal>
+            <h3>Donaciones y Apoyo</h3>
+            <p style="font-size:15px;">Tu ayuda mantiene la vida del monasterio y las obras de caridad. Puedes donar online o comunicarte para coordinar aportes.</p>
+            <div style="margin-top:12px;text-align:center"><a href="donaciones.html"><button class="btn btn-outline">Donar</button></a></div>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="container">
+      <div class="card" data-reveal>
+        <h2>Galería</h2>
+        <p style="text-align:justify;">Imágenes del claustro, la capilla y momentos de recogimiento.</p>
+        <div class="gallery" style="margin-top:14px;">
+          <img src="img/24.jpg" alt="claustro">
+          <img src="img/25.jpg" alt="capilla">
+          <img src="img/vocacion.jpg" alt="biblioteca">
+          <img src="img/26.jpg" alt="jardin">
+          <img src="img/27.jpg" alt="celda">
+          <img src="img/28.jpg" alt="retablo">
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="container">
+      <div class="grid">
+        <div class="card" data-reveal>
+          <h2>Cómo Llegar</h2>
+          <p style="text-align:justify;">Estamos ubicadas en un barrio tranquilo, con acceso por transporte público y estacionamiento limitado. Recomendamos coordinar la llegada para disponer de atención al visitante.</p>
+          <div style="margin-top:18px" class="map">[Mapa interactivo aquí — sustituir por iframe de Google Maps]</div>
+        </div>
+
+        <aside>
+          <div class="card" data-reveal>
+            <h3>Testimonios</h3>
+            <p style="font-style:italic;">"Encontré paz y una guía para mi vida espiritual. La experiencia del retiro fue transformadora." — Ana</p>
+            <p style="font-style:italic;">"La hospitalidad y el silencio sanan el corazón." — Miguel</p>
+            <div style="margin-top:12px;text-align:center"><a href="testimonios.html"><button class="btn btn-outline">Más testimonios</button></a></div>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="container">
+      <div class="card" data-reveal>
+        <h3>Contacto</h3>
+        <p><strong>Email:</strong> info@comunidadcarmelita.org • <strong>Tel:</strong> (000) 000-0000</p>
+        <p style="margin-top:8px;">© 2025 Comunidad Carmelita — Nuestro Monasterio</p>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    /* Theme toggle */
+    const themeToggle = document.getElementById('themeToggle');
+    function applyTheme(t){
+      document.body.setAttribute('data-theme',t);
+      localStorage.setItem('theme',t);
+      themeToggle.textContent=t==='dark'?'☀️':'🌙';
+    }
+    applyTheme(localStorage.getItem('theme')||'light');
+    themeToggle.onclick=()=>applyTheme(document.body.getAttribute('data-theme')==='dark'?'light':'dark');
+
+    /* Scroll reveal */
+    const revealEls = document.querySelectorAll('[data-reveal]');
+    function reveal(){
+      revealEls.forEach(el=>{
+        const rect=el.getBoundingClientRect().top;
+        if(rect<window.innerHeight*0.85) el.classList.add('revealed');
+      });
+    }
+    window.addEventListener('scroll',reveal);
+    window.addEventListener('load',reveal);
+  </script>
+</body>
+</html>
